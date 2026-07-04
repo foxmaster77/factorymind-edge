@@ -4,7 +4,7 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "rec
 const API = "http://localhost:8000";
 const MAX_POINTS = 60;
 
-const STATES = {
+const STATES: Record<string, any> = {
   NORMAL:     { bg: "#0a1f12", border: "#00D4AA", color: "#00D4AA", emoji: "✅", label: "NORMAL"     },
   WARNING:    { bg: "#1f1a0a", border: "#FFD166", color: "#FFD166", emoji: "⚠️", label: "WARNING"    },
   FAULT:      { bg: "#1f0a0a", border: "#FF4444", color: "#FF4444", emoji: "🚨", label: "FAULT"      },
@@ -12,14 +12,14 @@ const STATES = {
 };
 
 export default function App() {
-  const [history, setHistory]   = useState([]);
-  const [current, setCurrent]   = useState({ state: "WARMING_UP", score: 0, latency_ms: 0 });
-  const [alerts, setAlerts]     = useState([]);
-  const [simMode, setSimMode]   = useState("normal");
+  const [history, setHistory]   = useState<any[]>([]);
+  const [current, setCurrent]   = useState<any>({ state: "WARMING_UP", score: 0, latency_ms: 0 });
+  const [alerts, setAlerts]     = useState<string[]>([]);
+  const [simMode, setSimMode]   = useState<string>("normal");
   const [connected, setConnected] = useState(false);
   const tick = useRef(0);
 
-  const profiles = {
+  const profiles: Record<string, any> = {
     normal:  { vib: 0.20, temp: 45, curr: 5.0 },
     warning: { vib: 0.60, temp: 62, curr: 7.0 },
     fault:   { vib: 1.40, temp: 78, curr: 11.0 },
@@ -125,7 +125,7 @@ export default function App() {
       <div style={{ display: "flex", gap: 10, marginBottom: 16 }}>
         <span style={{ fontSize: 11, color: "#555", alignSelf: "center" }}>SIMULATE:</span>
         {["normal", "warning", "fault"].map(m => {
-          const colors = { normal: "#00D4AA", warning: "#FFD166", fault: "#FF4444" };
+          const colors: Record<string, string> = { normal: "#00D4AA", warning: "#FFD166", fault: "#FF4444" };
           const active = simMode === m;
           return (
             <button key={m} onClick={() => setSimMode(m)} style={{
