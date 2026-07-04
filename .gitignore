@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.env
+venv/
+
+# Machine Learning models & data (Optional, but good practice to ignore heavy files)
+# motor_data.csv
+# lstm_model.keras
+# model.tflite
+# scaler.pkl
+# threshold.npy
+
+# React / Node
+dashboard/node_modules/
+dashboard/dist/
+dashboard/build/
+.npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
